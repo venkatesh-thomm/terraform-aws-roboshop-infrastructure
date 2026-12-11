@@ -4,7 +4,7 @@
 
 This document describes the architecture and request flow for:
 
-👉 https://roboshop-dev.venkatesh.fun
+👉 https://roboshop-dev.venkatesh.live
 
 ------------------------------------------------------------------------
 
@@ -12,7 +12,7 @@ This document describes the architecture and request flow for:
 
 ### 1. Route53 (DNS)
 
--   Domain: `roboshop-dev.venkatesh.fun`
+-   Domain: `roboshop-dev.venkatesh.live`
 -   Points to: **Frontend ALB (FALB)**
 
 ------------------------------------------------------------------------
@@ -21,7 +21,7 @@ This document describes the architecture and request flow for:
 
 -   Listener: **HTTPS (443)**
 -   Rule:
-    -   `roboshop-dev.venkatesh.fun` → **Frontend Target Group**
+    -   `roboshop-dev.venkatesh.live` → **Frontend Target Group**
 
 #### Health Check
 
@@ -36,7 +36,7 @@ This document describes the architecture and request flow for:
 
 Example API:
 
-    https://roboshop-dev.venkatesh.fun/api/catalogue/categories
+    https://roboshop-dev.venkatesh.live/api/catalogue/categories
 
 #### NGINX Configuration Behavior
 
@@ -44,7 +44,7 @@ Example API:
 
 -   Backend Endpoint:
 
-        catalogue.backend-alb-dev.venkatesh.fun
+        catalogue.backend-alb-dev.venkatesh.live
 
 ------------------------------------------------------------------------
 
@@ -52,7 +52,7 @@ Example API:
 
 -   Record:
 
-        *.backend-alb-dev.venkatesh.fun
+        *.backend-alb-dev.venkatesh.live
 
 -   Points to: **Backend ALB**
 
@@ -90,7 +90,7 @@ Example API:
 
 1.  User hits:
 
-        https://roboshop-dev.venkatesh.fun
+        https://roboshop-dev.venkatesh.live
 
 2.  Route53 resolves → Frontend ALB
 
@@ -102,7 +102,7 @@ Example API:
 
     to:
 
-        catalogue.backend-alb-dev.venkatesh.fun
+        catalogue.backend-alb-dev.venkatesh.live
 
 5.  Route53 resolves backend domain → Backend ALB
 

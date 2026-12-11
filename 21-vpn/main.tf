@@ -38,4 +38,4 @@ resource "aws_route53_record" "openvpn" {
 }
 # 👉 This automatically creates a DNS record in Route53 pointing to your VPN instance’s public IP.
 # After creation, you can connect via:
-#   openvpn.venkatesh.fun
+#   openvpn.venkatesh.live

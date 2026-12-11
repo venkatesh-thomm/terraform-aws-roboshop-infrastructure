@@ -58,7 +58,7 @@ resource "aws_lb_listener" "frontend_alb" {
 # STEP 3: Create Route53 Record for the Frontend ALB
 # ---------------------------------------------------------------------------
 # - Creates an **A record (Alias)** in Route53 to point your domain
-#   (like roboshop-dev.venkatesh.fun) to the ALB DNS name.
+#   (like roboshop-dev.venkatesh.live) to the ALB DNS name.
 # - Uses the ALB’s DNS name and hosted zone ID automatically.
 # ---------------------------------------------------------------------------
 
@@ -86,6 +86,6 @@ resource "aws_route53_record" "frontend_alb" {
 
 # After running terraform apply:
 # You get a public HTTPS ALB.
-# Accessing https://roboshop-dev.venkatesh.fun shows:
+# Accessing https://roboshop-dev.venkatesh.live shows:
 # Hi, I am from HTTPS frontend ALB
 # The ALB is now ready to attach listener rules or Target Groups for your frontend app (like React or Nginx service).

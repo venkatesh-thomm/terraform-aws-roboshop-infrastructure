@@ -11,7 +11,7 @@ variable "zone_id" {
 }
 
 variable "domain_name" {
-  default = "venkatesh.fun"
+  default = "venkatesh.live"
 }
 
 variable "instance_type" {

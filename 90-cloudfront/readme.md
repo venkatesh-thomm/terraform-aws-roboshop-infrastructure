@@ -2,7 +2,7 @@
 ### ` 1️⃣ Client sends request `
 User opens: This DNS name points to CloudFront
  ```bash
-https://dev.venkatesh.fun
+https://dev.venkatesh.live
  ```
 
 ---
@@ -22,7 +22,7 @@ CloudFront checks:
 
 CloudFront makes a backend request to:
  ```bash
-https://roboshop-dev.venkatesh.fun
+https://roboshop-dev.venkatesh.live
  ```
 
 Because your origin config says:
@@ -40,7 +40,7 @@ HTTPS (TLS1.2)
 ### `⭐ How the ALB knows what to do when CloudFront sends the Host header `
 When CloudFront contacts your ALB, it sends:
  ```bash
-Host: roboshop-dev.venkatesh.fun
+Host: roboshop-dev.venkatesh.live
  ```
 ---
 

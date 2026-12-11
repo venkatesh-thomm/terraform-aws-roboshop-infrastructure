@@ -47,10 +47,10 @@ This installs and configures each database automatically after instance creation
 Creates private DNS records for internal communication between app services:
 | Service | Record Example |
 |----------|----------------|
-| MongoDB  | mongodb-dev.venkatesh.fun |
-| Redis    | redis-dev.venkatesh.fun   |
-| MySQL    | mysql-dev.venkatesh.fun   |
-| RabbitMQ | rabbitmq-dev.venkatesh.fun |
+| MongoDB  | mongodb-dev.venkatesh.live |
+| Redis    | redis-dev.venkatesh.live   |
+| MySQL    | mysql-dev.venkatesh.live   |
+| RabbitMQ | rabbitmq-dev.venkatesh.live |
 
 Each record points to the **private IP** of the corresponding EC2 instance.
 

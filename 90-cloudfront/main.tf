@@ -4,7 +4,7 @@
 
 resource "aws_cloudfront_distribution" "roboshop" {
   origin {                                                                    # ORIGIN CONFIGURATION
-    domain_name = "${var.project_name}-${var.environment}.${var.domain_name}" # Application domain → e.g., roboshop-dev.venkatesh.fun-->this is the ALB DNS name
+    domain_name = "${var.project_name}-${var.environment}.${var.domain_name}" # Application domain → e.g., roboshop-dev.venkatesh.live-->this is the ALB DNS name
     origin_id   = "${var.project_name}-${var.environment}.${var.domain_name}" # CloudFront requires an origin_id to reference this origin
     custom_origin_config {                                                    # This sets the behaviour for the origin (ALB/EC2/anything)
       http_port              = 80                                             # Origin HTTP port
@@ -20,7 +20,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
   # CLOUDFRONT ALIASES (CUSTOM DOMAIN)
   # -------------------------
 
-  aliases = ["${var.environment}.${var.domain_name}"] # This tells CloudFront to respond to requests for dev.venkatesh.fun
+  aliases = ["${var.environment}.${var.domain_name}"] # This tells CloudFront to respond to requests for dev.venkatesh.live
 
   # -------------------------
   # DEFAULT CACHE BEHAVIOR
@@ -107,7 +107,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
 
 resource "aws_route53_record" "cdn" {
   zone_id         = var.zone_id
-  name            = "${var.environment}.${var.domain_name}" # e.g., dev.venkatesh.fun
+  name            = "${var.environment}.${var.domain_name}" # e.g., dev.venkatesh.live
   type            = "A"
   allow_overwrite = true
   alias {

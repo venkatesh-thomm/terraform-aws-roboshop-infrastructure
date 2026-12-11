@@ -72,12 +72,12 @@ resource "aws_route53_record" "backend_alb" {
 ```
 - Creates a **wildcard DNS record** in Route53:
   ```
-  *.backend-alb-dev.venkatesh.fun
+  *.backend-alb-dev.venkatesh.live
   ```
 - This means:
-  - `catalogue.backend-alb-dev.venkatesh.fun`
-  - `user.backend-alb-dev.venkatesh.fun`
-  - `cart.backend-alb-dev.venkatesh.fun`  
+  - `catalogue.backend-alb-dev.venkatesh.live`
+  - `user.backend-alb-dev.venkatesh.live`
+  - `cart.backend-alb-dev.venkatesh.live`  
     all point to this backend ALB.
 - Uses **Alias Record** → automatically resolves to the ALB DNS without hardcoding IPs.
 
@@ -156,7 +156,7 @@ terraform destroy -auto-approve
 After deployment, Terraform will output:
 ```bash
 backend_alb_dns_name = "internal-roboshop-dev-backend-alb-123456789.ap-south-1.elb.amazonaws.com"
-backend_alb_url = "catalogue.backend-alb-dev.venkatesh.fun"
+backend_alb_url = "catalogue.backend-alb-dev.venkatesh.live"
 ```
 
 ---

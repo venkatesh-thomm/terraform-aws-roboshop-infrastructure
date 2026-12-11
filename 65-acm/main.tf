@@ -6,7 +6,7 @@
 # ---------------------------------------------------------------------------
 # STEP 1: Request an ACM Certificate
 # ---------------------------------------------------------------------------
-# - Creates a wildcard SSL certificate for your domain (example: *.venkatesh.fun)
+# - Creates a wildcard SSL certificate for your domain (example: *.venkatesh.live)
 # - The certificate will be used for services like ALB, CloudFront, etc.
 # - Validation method is DNS, meaning we’ll prove ownership of the domain
 #   by creating DNS records in Route53 

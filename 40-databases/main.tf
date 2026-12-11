@@ -221,7 +221,7 @@ resource "terraform_data" "mysql" {
 # Create DNS record for MongoDB
 resource "aws_route53_record" "mongodb" {
   zone_id         = var.zone_id
-  name            = "mongodb-${var.environment}.${var.domain_name}" # mongodb-dev.venkatesh.fun
+  name            = "mongodb-${var.environment}.${var.domain_name}" # mongodb-dev.venkatesh.live
   type            = "A"                                             # IPv4 address record
   ttl             = 1                                               # Low TTL for fast updates
   records         = [aws_instance.mongodb.private_ip]               # Map to MongoDB private IP
@@ -231,7 +231,7 @@ resource "aws_route53_record" "mongodb" {
 # Create DNS record for Redis
 resource "aws_route53_record" "redis" {
   zone_id         = var.zone_id
-  name            = "redis-${var.environment}.${var.domain_name}" # redis-dev.venkatesh.fun
+  name            = "redis-${var.environment}.${var.domain_name}" # redis-dev.venkatesh.live
   type            = "A"
   ttl             = 1
   records         = [aws_instance.redis.private_ip]
@@ -241,7 +241,7 @@ resource "aws_route53_record" "redis" {
 # Create DNS record for MySQL
 resource "aws_route53_record" "mysql" {
   zone_id         = var.zone_id
-  name            = "mysql-${var.environment}.${var.domain_name}" # mysql-dev.venkatesh.fun
+  name            = "mysql-${var.environment}.${var.domain_name}" # mysql-dev.venkatesh.live
   type            = "A"
   ttl             = 1
   records         = [aws_instance.mysql.private_ip]
@@ -251,7 +251,7 @@ resource "aws_route53_record" "mysql" {
 # Create DNS record for RabbitMQ
 resource "aws_route53_record" "rabbitmq" {
   zone_id         = var.zone_id
-  name            = "rabbitmq-${var.environment}.${var.domain_name}" # rabbitmq-dev.venkatesh.fun
+  name            = "rabbitmq-${var.environment}.${var.domain_name}" # rabbitmq-dev.venkatesh.live
   type            = "A"
   ttl             = 1
   records         = [aws_instance.rabbitmq.private_ip]
