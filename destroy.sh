@@ -6,7 +6,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAYERS=(
   "95-backup"
   "90-cloudfront"
-  "80-components"
+  #"80-components"
   "70-frontend-alb"
   "65-acm"
   "50-backend-alb"

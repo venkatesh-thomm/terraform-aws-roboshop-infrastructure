@@ -234,25 +234,67 @@ terraform {
 
 ## 💾 Infrastructure Backup
 
-The `95-backup` Terraform layer creates a daily AWS Backup plan for EBS volumes and RDS database/cluster resources in `us-east-1`. It retains recovery points for 30 days by default and runs at `03:00 IST`. This repository currently has no RDS resources.
+The `95-backup` layer creates an AWS Backup plan for the following resources:
 
-Deploy every infrastructure layer from the repository root:
+| Resource | Included |
+|----------|----------|
+| EBS volumes | Yes |
+| RDS database instances | Yes |
+| RDS clusters | Yes |
+| EC2 instances | No |
+| Other AWS resources | No |
+
+### Backup configuration
+
+| Setting | Value |
+|---------|-------|
+| Backup plan | `roboshop-dev-infrastructure` |
+| Vault | `roboshop-dev-infrastructure` |
+| Schedule | Daily at `13:00 IST` |
+| Timezone | `Asia/Kolkata` |
+| Retention | 7 days |
+| AWS Region | `us-east-1` |
+
+The repository currently has no RDS resources, so active backups cover EBS volumes.
+
+### Deploy
 
 ```bash
-bash deploy.sh
+cd 95-backup
+terraform init
+terraform apply
 ```
 
-The deployment script initializes, validates, plans, and applies each layer in dependency order. It excludes `21-vpn` and includes the AWS Backup layer last. The legacy standalone `60-catalogue` layer is intentionally excluded because `80-components` already creates catalogue and applying both would create duplicate resources.
+The plan uses explicit resource ARN patterns; tags are not required:
 
-To remove all infrastructure, run:
-
-```bash
-bash destroy.sh
+```text
+arn:aws:ec2:us-east-1:<account-id>:volume/*
+arn:aws:rds:us-east-1:<account-id>:db:*
+arn:aws:rds:us-east-1:<account-id>:cluster:*
 ```
 
-The destroy script removes layers in reverse dependency order and requires typing `DELETE` before proceeding.
+### Backup types
 
-AWS Backup restores EBS volumes and RDS databases directly. The Terraform configuration remains the source of truth for recreating networking, IAM, load balancers, and DNS.
+| Type | How it starts | Identification |
+|------|---------------|----------------|
+| Automatic | Runs daily at 13:00 IST | Associated with `roboshop-dev-infrastructure` |
+| Manual | Starts with **Run on demand** | No backup-plan association |
+
+Automatic and manual backups are separate jobs.
+
+### Verify
+
+1. Open **AWS Backup** in `us-east-1`.
+2. Go to **Backup plans** and open `roboshop-dev-infrastructure`.
+3. Confirm the schedule is `cron(0 13 * * ? *)`.
+4. Go to **Jobs** and check the backup status.
+5. Go to **Vaults → roboshop-dev-infrastructure → Recovery points**.
+
+### Restore
+
+Restore an EBS volume or RDS database from a completed recovery point in the AWS Backup console.
+
+Terraform remains the source of truth for networking, IAM, load balancers, DNS, and other infrastructure resources.
 
 ---
 

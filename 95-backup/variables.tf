@@ -17,13 +17,13 @@ variable "aws_region" {
 variable "backup_schedule" {
   type        = string
   description = "AWS Backup cron schedule in Asia/Kolkata"
-  default     = "cron(0 3 * * ? *)"
+  default     = "cron(0 13 * * ? *)"
 }
 
 variable "retention_days" {
   type        = number
   description = "Number of days to retain each backup recovery point"
-  default     = 30
+  default     = 7
 
   validation {
     condition     = var.retention_days > 0

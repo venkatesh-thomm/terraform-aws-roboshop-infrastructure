@@ -12,7 +12,7 @@ LAYERS=(
   "50-backend-alb"
   "65-acm"
   "70-frontend-alb"
-  "80-components"
+  #"80-components"
   "90-cloudfront"
   "95-backup"
 )
