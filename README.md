@@ -309,6 +309,11 @@ AWS Backup Vault Lock is enabled in **governance mode**.
 | Changeable period | 3 days |
 | Permanent lock date | December 14, 2026 at 14:26:59 IST |
 
+
+Vaults locked in governance mode can have the lock removed by users with sufficient IAM permissions.
+
+Vaults locked in compliance mode cannot be deleted once the cooling-off period ("grace time") expires if any recovery points are in the vault. During grace time, you can still remove the vault lock and change the lock configuration.
+
 #### Governance period
 
 - Administrators can manage or remove the vault lock until the permanent lock date.
