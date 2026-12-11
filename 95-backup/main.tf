@@ -19,6 +19,16 @@ resource "aws_backup_vault" "infrastructure" {
   )
 }
 
+### vault lock configuration is optional, but recommended to prevent accidental deletion of backups
+
+resource "aws_backup_vault_lock_configuration" "infrastructure" {
+  backup_vault_name   = aws_backup_vault.infrastructure.name # Apply the lock to the Roboshop backup vault
+  min_retention_days  = var.retention_days                   # Prevent deletion before the configured backup retention
+  max_retention_days  = 10                                   # Allow recovery points to be retained for up to 10 days
+  changeable_for_days = 3                                    # Governance mode: administrators can change or remove the lock during 3 days
+  # changeable_for_days = 0                                  # Compliance mode: lock becomes permanently irreversible
+}
+
 resource "aws_iam_role" "backup" {
   name = "${var.project_name}-${var.environment}-aws-backup"
 

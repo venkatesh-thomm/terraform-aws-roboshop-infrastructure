@@ -296,6 +296,38 @@ Restore an EBS volume or RDS database from a completed recovery point in the AWS
 
 Terraform remains the source of truth for networking, IAM, load balancers, DNS, and other infrastructure resources.
 
+
+
+### Immutable backup option
+
+AWS Backup Vault Lock is enabled in **governance mode**.
+
+| Setting | Value |
+|---------|-------|
+| Minimum retention | 7 days |
+| Maximum retention | 10 days |
+| Changeable period | 3 days |
+| Permanent lock date | December 14, 2026 at 14:26:59 IST |
+
+#### Governance period
+
+- Administrators can manage or remove the vault lock until the permanent lock date.
+- Recovery points cannot be deleted before their minimum retention period expires.
+- The lock configuration can be changed during the 3-day governance period.
+- After the grace period, the lock becomes permanent in governance mode.
+- Administrators cannot change or remove the lock after the grace period ends.
+
+#### Compliance mode
+
+Compliance mode is not enabled by the current `changeable_for_days = 3` setting. To enable it, set `changeable_for_days = 0` and apply the Terraform configuration before the governance period ends.
+
+- No IAM user, IAM role, administrator, or AWS root user can remove or change the lock.
+- Recovery points remain protected until their retention period expires.
+- The vault cannot be deleted while protected recovery points exist.
+- The lock cannot normally be deactivated after it becomes permanent.
+
+To avoid permanent locking, change or remove the vault lock before **December 14, 2026 at 14:26:59 IST**.
+
 ---
 
 ## 🧠 Best Practices Followed
@@ -354,6 +386,14 @@ git pull --rebase
 
 ---
 
-## ⭐ Support
 
-If you found this project helpful, give it a ⭐ on GitHub!
+
+Yes. The warning means the vault lock will become compliance mode on December 14, 2026 at 14:26:59 IST.
+
+After that:
+
+No one can change or delete the vault lock, including the AWS root user.
+Recovery points cannot be deleted before their retention period.
+The lock cannot be removed through normal Terraform or AWS Console actions.
+The vault can only be deleted after all recovery points expire and the vault is empty.
+Account termination is an extreme last resort, but it is not a normal recovery method.
