@@ -8,6 +8,7 @@ resource "aws_instance" "mongodb" {
   instance_type          = "t3.micro"               # Instance type
   vpc_security_group_ids = [local.mongodb_sg_id]    # Security Group for MongoDB
   subnet_id              = local.database_subnet_id # Launch instance in database subnet
+  volume_tags            = merge(local.common_tags, { BackupType = "ebs-rds" })
 
   tags = merge(
     local.common_tags, # Common tags (like project, environment, etc.)
@@ -58,6 +59,7 @@ resource "aws_instance" "redis" {
   instance_type          = "t3.micro"
   vpc_security_group_ids = [local.redis_sg_id]
   subnet_id              = local.database_subnet_id
+  volume_tags            = merge(local.common_tags, { BackupType = "ebs-rds" })
 
   tags = merge(
     local.common_tags,
@@ -102,6 +104,7 @@ resource "aws_instance" "rabbitmq" {
   instance_type          = "t3.micro"
   vpc_security_group_ids = [local.rabbitmq_sg_id]
   subnet_id              = local.database_subnet_id
+  volume_tags            = merge(local.common_tags, { BackupType = "ebs-rds" })
 
   tags = merge(
     local.common_tags,
@@ -148,6 +151,7 @@ resource "aws_instance" "mysql" {
   vpc_security_group_ids = [local.mysql_sg_id]
   subnet_id              = local.database_subnet_id
   iam_instance_profile   = aws_iam_instance_profile.mysql.name # Attach IAM role for SSM Parameter read access
+  volume_tags            = merge(local.common_tags, { BackupType = "ebs-rds" })
 
   tags = merge(
     local.common_tags,
@@ -157,10 +161,31 @@ resource "aws_instance" "mysql" {
   )
 }
 
-# IAM role attachment (to read SSM parameters, used by MySQL setup)
+resource "aws_iam_role" "mysql" {
+  name = "EC2SSMParameterRead"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Principal = {
+        Service = "ec2.amazonaws.com"
+      }
+      Action = "sts:AssumeRole"
+    }]
+  })
+
+  tags = local.common_tags
+}
+
+resource "aws_iam_role_policy_attachment" "mysql" {
+  role       = aws_iam_role.mysql.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMReadOnlyAccess"
+}
+
 resource "aws_iam_instance_profile" "mysql" {
   name = "mysql"
-  role = "EC2SSMParameterRead" # Pre-created IAM role with SSM read permissions.Please ensure this role exists in your AWS account before applying the Terraform configuration.
+  role = aws_iam_role.mysql.name
 }
 
 # Provision MySQL after instance creation

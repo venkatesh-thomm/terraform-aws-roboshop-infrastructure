@@ -166,6 +166,7 @@ This project provisions:
 * DynamoDB table for state locking
 * IAM roles and policies for secure access
 * AWS SSM Parameter Store for secret management
+* AWS Backup for EC2/EBS recovery points
 
 ---
 
@@ -228,6 +229,30 @@ terraform {
   }
 }
 ```
+
+---
+
+## 💾 Infrastructure Backup
+
+The `95-backup` Terraform layer creates a daily AWS Backup plan for EBS volumes and RDS database/cluster resources in `us-east-1`. It retains recovery points for 30 days by default and runs at `03:00 IST`. This repository currently has no RDS resources.
+
+Deploy every infrastructure layer from the repository root:
+
+```bash
+bash deploy.sh
+```
+
+The deployment script initializes, validates, plans, and applies each layer in dependency order. It excludes `21-vpn` and includes the AWS Backup layer last. The legacy standalone `60-catalogue` layer is intentionally excluded because `80-components` already creates catalogue and applying both would create duplicate resources.
+
+To remove all infrastructure, run:
+
+```bash
+bash destroy.sh
+```
+
+The destroy script removes layers in reverse dependency order and requires typing `DELETE` before proceeding.
+
+AWS Backup restores EBS volumes and RDS databases directly. The Terraform configuration remains the source of truth for recreating networking, IAM, load balancers, and DNS.
 
 ---
 

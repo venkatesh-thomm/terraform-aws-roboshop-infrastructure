@@ -1,30 +1,20 @@
 ##############################################
 # FETCH LATEST RHEL-9 AMI FROM SPECIFIC OWNER
 ##############################################
-
 data "aws_ami" "joindevops" {
-  owners      = ["973714476881"] # AWS account ID that owns the AMI (DevOps team / custom AMI publisher)
-  most_recent = true             # Ensures the latest available AMI is selected
+  most_recent = true
+  owners      = ["973714476881"]
 
-  # Filter 1: Match AMIs with this specific name pattern
   filter {
     name   = "name"
-    values = ["redhat-9-DevOps-Practice"] # AMI name to look for
+    values = ["Redhat-9-DevOps-Practice"]
   }
 
-  # Filter 2: Match only EBS-backed AMIs
-  filter {
-    name   = "root-device-type"
-    values = ["ebs"] # Ensures the AMI uses EBS as root device
-  }
-
-  # Filter 3: Match only HVM virtualization type
   filter {
     name   = "virtualization-type"
-    values = ["hvm"] # Hardware Virtual Machine type (common for EC2)
+    values = ["hvm"]
   }
 }
-
 ##############################################
 # FETCH NETWORK AND SECURITY INFO FROM SSM PARAMETER STORE
 ##############################################

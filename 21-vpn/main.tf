@@ -3,12 +3,13 @@
 #####################################
 
 resource "aws_instance" "openvpn" {
-  ami                    = local.ami_id                  # AMI ID for the EC2 instance, pulled from a local variable
-  instance_type          = "t3.micro"                    # EC2 instance size/type
+  ami           = local.ami_id # AMI ID for the EC2 instance, pulled from a local variable
+  instance_type = "t3.micro"   # EC2 instance size/type
   #key_name               = aws_key_pair.openvpn.key_name # Using the key pair created above dynamically
-  vpc_security_group_ids = [local.openvpn_sg_id]         # Attach the OpenVPN security group
-  subnet_id              = local.public_subnet_id        # Launch in a public subnet so it gets a public IP
-  user_data              = file("vpn.sh")                # This script will run at boot on the instance to install/configure VPN
+  vpc_security_group_ids = [local.openvpn_sg_id]  # Attach the OpenVPN security group
+  subnet_id              = local.public_subnet_id # Launch in a public subnet so it gets a public IP
+  user_data              = file("vpn.sh")         # This script will run at boot on the instance to install/configure VPN
+  volume_tags            = merge(local.common_tags, { BackupType = "ebs-rds" })
 
 
   tags = merge(        # Tagging the EC2 instance

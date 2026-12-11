@@ -24,9 +24,9 @@ variable "sg_names" {
 }
 
 variable "zone_id" {
-  default = "Z00574303OXB3420S598P"
+  default = "Z0837378FXQAICHUIMDW"
 }
 
 variable "domain_name" {
-  default = "venkatesh.fun"
+  default = "venkatesh.live"
 }

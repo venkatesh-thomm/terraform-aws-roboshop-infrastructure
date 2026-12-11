@@ -1,4 +1,6 @@
+## IAM permissions
 
+The bastion creates the `BastionTerraformAdmin` role and attaches `AdministratorAccess` because its bootstrap script runs Terraform for the complete infrastructure. For production, replace this managed policy with a least-privilege policy covering the resources managed by this repository.
 # 🛡️ Bastion Host - Terraform Setup
 
 This Terraform module provisions a **Bastion Host** (Jump Server) inside a **public subnet**, allowing secure SSH access to private EC2 instances such as MongoDB, Redis, MySQL, and application servers.

@@ -1,17 +1,12 @@
 
 
 data "aws_ami" "joindevops" {
-  owners      = ["973714476881"]
   most_recent = true
+  owners      = ["973714476881"]
 
   filter {
     name   = "name"
-    values = ["redhat-9-DevOps-Practice"]
-  }
-
-  filter {
-    name   = "root-device-type"
-    values = ["ebs"]
+    values = ["Redhat-9-DevOps-Practice"]
   }
 
   filter {
@@ -39,5 +34,27 @@ data "aws_ssm_parameter" "mysql_sg_id" {
 
 data "aws_ssm_parameter" "database_subnet_ids" {
   name = "/${var.project_name}/${var.environment}/database_subnet_ids"
+}
+
+data "aws_instance" "bastion" {
+  filter {
+    name   = "tag:Project"
+    values = [var.project_name]
+  }
+
+  filter {
+    name   = "tag:Environment"
+    values = [var.environment]
+  }
+
+  filter {
+    name   = "tag:Name"
+    values = ["${var.project_name}-${var.environment}-bastion"]
+  }
+
+  filter {
+    name   = "instance-state-name"
+    values = ["running"]
+  }
 }
 

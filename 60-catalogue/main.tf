@@ -6,6 +6,7 @@ resource "aws_instance" "catalogue" {
   instance_type          = var.instance_type       # Instance size (free-tier friendly)
   vpc_security_group_ids = [local.catalogue_sg_id] # Apply the security group for catalogue service access
   subnet_id              = local.private_subnet_id # Launch instance in private subnet (no direct internet access)
+  volume_tags            = merge(local.common_tags, { BackupType = "ebs-rds" })
 
   tags = merge(
     local.common_tags, # Apply common tags (environment, project, etc.)

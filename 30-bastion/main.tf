@@ -4,6 +4,7 @@ resource "aws_instance" "bastion" {                              # Defines an EC
   vpc_security_group_ids = [local.bastion_sg_id]                 # Attach this EC2 instance to a Security Group (from a local variable)
   subnet_id              = local.public_subnet_id                # Deploy the instance in this specific subnet (typically public for a bastion)
   iam_instance_profile   = aws_iam_instance_profile.bastion.name # Attach the IAM instance profile to give EC2 permissions
+  volume_tags            = merge(local.common_tags, { BackupType = "ebs-rds" })
 
   # Root block device configuration (disk for OS)
   root_block_device {
@@ -21,9 +22,29 @@ resource "aws_instance" "bastion" {                              # Defines an EC
   )
 }
 
-# Attaches the IAM Role BastionTerraformAdmin to the Bastion Host, enabling limited Terraform and AWS CLI access for automation tasks.
+resource "aws_iam_role" "bastion" {
+  name = "BastionTerraformAdmin"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Principal = {
+        Service = "ec2.amazonaws.com"
+      }
+      Action = "sts:AssumeRole"
+    }]
+  })
+
+  tags = local.common_tags
+}
+
+resource "aws_iam_role_policy_attachment" "bastion" {
+  role       = aws_iam_role.bastion.name
+  policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+}
 
 resource "aws_iam_instance_profile" "bastion" {
   name = "bastion"
-  role = "BastionTerraformAdmin"
+  role = aws_iam_role.bastion.name
 }

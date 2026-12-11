@@ -7,7 +7,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "venkatesh-remote"
+    bucket       = "venkatesh-dem1"
     key          = "roboshop-dev-catalogue"
     region       = "us-east-1"
     use_lockfile = true
